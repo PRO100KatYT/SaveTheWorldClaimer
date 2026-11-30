@@ -21,6 +21,16 @@ def print_purchase_info(ctx: core.Context, offer: dict, purchase_quantity: int) 
         )
 
 
+def sort_offers_by_item_rarity_desc(ctx: core.Context, offers: list) -> list:
+    return sorted(
+        offers,
+        key=lambda offer: ctx.ast.get_rarity_weight(
+            offer["itemGrants"][0]["templateId"].lower()
+        ),
+        reverse=True,
+    )
+
+
 async def main(ctx: core.Context, manager: profiles.ProfileManager) -> None:
     user_config = ctx.cfg.get_user_config(manager.mcp.account_id)["item_shop_purchaser"]
 
@@ -30,6 +40,8 @@ async def main(ctx: core.Context, manager: profiles.ProfileManager) -> None:
     initial_gold = await item_shop.get_gold_quantity(manager)
 
     offers = await item_shop.get_catalog_offers_to_purchase(manager, user_config)
+    offers = sort_offers_by_item_rarity_desc(ctx, offers)
+
     for offer in offers:
         purchase_quantity = await item_shop.get_affordable_purchase_quantity(
             manager, offer, user_config

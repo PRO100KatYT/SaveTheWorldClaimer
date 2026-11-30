@@ -78,3 +78,12 @@ class Assets:
 
         word = self.ui["words"][key]
         return word.get(plural, word.get("other", key))
+
+    def get_rarity_weight(self, template_id_lower: str) -> int:
+        weights = self.data["rarity_weights"]
+        return weights.get(
+            self.data.get("items", {})
+            .get(template_id_lower, {})
+            .get("rarity", "common"),
+            0,
+        )

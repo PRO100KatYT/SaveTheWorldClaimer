@@ -5,15 +5,9 @@ from features import armory
 
 
 def sort_loot_by_rarity(ctx: core.Context, loot_result: list) -> list:
-    weights = ctx.ast.data["rarity_weights"]
     return sorted(
         loot_result,
-        key=lambda item: weights.get(
-            ctx.ast.data.get("items", {})
-            .get(item["itemType"].lower(), {})
-            .get("rarity", "common"),
-            0,
-        ),
+        key=lambda item: ctx.ast.get_rarity_weight(item["itemType"].lower()),
     )
 
 
