@@ -54,14 +54,17 @@ class Logger:
 
             text = "\n".join(lines)
 
-            if text:
+            if text.strip():
                 try:
                     await self.webhook_session.post(
                         self.webhook_url,
                         params={"wait": "true"},
                         json={"content": text},
                     )
-                except:
+                except Exception:
                     pass
+
+            for _ in range(len(lines)):
+                self.webhook_queue.task_done()
 
             await asyncio.sleep(0.9)

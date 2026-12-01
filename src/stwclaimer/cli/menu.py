@@ -57,7 +57,12 @@ async def main_menu(ctx: core.Context) -> None:
             ctx.ast.get_ui_str("menu.main_menu.exit"),
         )
 
-        if choice is False or options[choice] is False:
+        if choice is False or choice is None:
+            ctx.log.message(
+                ctx.ast.get_ui_str("menu.quitting"),
+                exclude_from_webhooks=True,
+                hide_date_time=True,
+            )
             break
 
         await options[choice](ctx)
