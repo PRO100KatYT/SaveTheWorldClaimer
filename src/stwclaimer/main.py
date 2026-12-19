@@ -4,6 +4,7 @@ import auth
 import asyncio
 from cli import args, auth_cli, claimer, menu
 import core
+import updater
 
 VERSION = "2.0.0"
 
@@ -23,6 +24,17 @@ async def main(parsed_args: argparse.Namespace) -> int:
     webhook_task = asyncio.create_task(ctx.log.webhook_loop())
 
     try:
+        if ctx.cfg.global_config["check_for_updates"]:
+            latest_version = await updater.check_for_updates(
+                VERSION, not parsed_args.disable_ssl
+            )
+            if latest_version:
+                ctx.log.message(
+                    ctx.ast.get_ui_str("main.update_available").format(latest_version),
+                    hide_date_time=True,
+                    exclude_from_webhooks=True,
+                )
+
         if not auth.read_auth():
             if parsed_args.skip_to_claimer:
                 ctx.log.message(

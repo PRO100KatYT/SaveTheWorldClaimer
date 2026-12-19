@@ -39,6 +39,7 @@
   },
   "select.back": "Back",
   "main.ssl_disabled_warning": "WARNING: SSL certificate verification is disabled for this session.\n",
+  "main.update_available": "There is a newer version v{0} available on GitHub!\n(https://github.com/PRO100KatYT/SaveTheWorldClaimer/releases/latest)\n",
   "menu.main_menu.title": "Main Menu:",
   "menu.main_menu.exit": "Exit",
   "menu.main_menu.start": "Start",

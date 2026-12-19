@@ -40,6 +40,7 @@
   },
   "select.back": "Powrót",
   "main.ssl_disabled_warning": "UWAGA: Weryfikacja certyfikatów SSL jest wyłączona dla tej sesji.\n",
+  "main.update_available": "Jest dostępna na GitHubie nowsza wersja v{0}!\n(https://github.com/PRO100KatYT/SaveTheWorldClaimer/releases/latest)\n",
   "menu.main_menu.title": "Menu Główne:",
   "menu.main_menu.exit": "Wyjdź",
   "menu.main_menu.start": "Start",
