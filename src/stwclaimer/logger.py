@@ -6,14 +6,16 @@ import httpx
 
 
 class Logger:
-    def __init__(self, show_date_time: bool, webhook_url: str):
+    def __init__(
+        self, show_date_time: bool, webhook_url: str, verify_ssl: bool = True
+    ):
         self.show_date_time = show_date_time
         self.webhook_url = webhook_url
 
         self._webhooks_enabled = False
 
         self.webhook_queue = asyncio.Queue()
-        self.webhook_session = httpx.AsyncClient()
+        self.webhook_session = httpx.AsyncClient(verify=verify_ssl)
         self.console = Console(highlight=False)
 
     def toggle_webhooks(self, enabled: bool) -> None:

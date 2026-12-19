@@ -7,8 +7,8 @@ EPIC_OAUTH_BASIC_TOKEN = "basic M2Y2OWU1NmM3NjQ5NDkyYzhjYzI5ZjFhZjA4YThhMTI6YjUx
 
 
 class EpicAPI:
-    def __init__(self):
-        self.session = httpx.AsyncClient()
+    def __init__(self, verify_ssl: bool = True):
+        self.session = httpx.AsyncClient(verify=verify_ssl)
         self._catalog = {"expiration": "2021-11-08T19:34:00.000Z"}
 
     def reset_headers(self) -> None:

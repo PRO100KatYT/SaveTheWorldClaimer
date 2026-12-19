@@ -38,6 +38,7 @@
     }
   },
   "select.back": "Back",
+  "main.ssl_disabled_warning": "WARNING: SSL certificate verification is disabled for this session.\n",
   "menu.main_menu.title": "Main Menu:",
   "menu.main_menu.exit": "Exit",
   "menu.main_menu.start": "Start",
@@ -63,6 +64,8 @@
   "auth_cli.remove_account.success": "\nSuccessfully removed {0} from the program.\n",
   "utils_cli.login.loggingin": "Logging in as {0}...",
   "utils_cli.login.success": "Success!",
+  "claimer.no_accounts": "There are no accounts added to this program.\n",
+  "claimer.loop.message": "The program will run again in {0} {1}. ({2})\n",
   "daily_quests_cli.fetching": "\nFetching daily quests...\n",
   "daily_quests_cli.display": "{0}. {1} | Progress: {2} | Rewards: {3}",
   "daily_quests_cli.displaynew": "{0}. (New!) {1} | Progress: {2} | Rewards: {3}",

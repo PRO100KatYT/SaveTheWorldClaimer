@@ -39,6 +39,7 @@
     }
   },
   "select.back": "Powrót",
+  "main.ssl_disabled_warning": "UWAGA: Weryfikacja certyfikatów SSL jest wyłączona dla tej sesji.\n",
   "menu.main_menu.title": "Menu Główne:",
   "menu.main_menu.exit": "Wyjdź",
   "menu.main_menu.start": "Start",
@@ -64,6 +65,8 @@
   "auth_cli.remove_account.success": "\nPomyślnie usunięto konto {0} z programu.\n",
   "utils_cli.login.loggingin": "Logowanie jako {0}...",
   "utils_cli.login.success": "Sukces!",
+  "claimer.no_accounts": "Nie ma żadnych kont dodanych do programu.\n",
+  "claimer.loop.message": "Program uruchomi się ponownie za {0} {1}. ({2})\n",
   "daily_quests_cli.fetching": "\nPozyskiwanie zadań dnia...\n",
   "daily_quests_cli.display": "{0}. {1} | Postęp: {2} | Nagrody: {3}",
   "daily_quests_cli.displaynew": "{0}. (Nowe!) {1} | Postęp: {2} | Nagrody: {3}",
