@@ -8,7 +8,12 @@ from datetime import timedelta
 async def get_offers_purchases_quantities(manager: profiles.ProfileManager) -> dict:
     limits = {"daily": 1, "weekly": 7, "monthly": 30}
 
-    count_json = defaultdict(int)
+    count_json = {
+        "event": defaultdict(int),
+        "daily": defaultdict(int),
+        "weekly": defaultdict(int),
+        "monthly": defaultdict(int),
+    }
 
     purchase_trackers = await manager.search_items(
         "common_core", "eventpurchasetracker:generic_instance", {"event_purchases": any}
@@ -20,7 +25,7 @@ async def get_offers_purchases_quantities(manager: profiles.ProfileManager) -> d
         attributes = common_core["items"][key]["attributes"]
 
         for offer_id in attributes["event_purchases"]:
-            count_json[offer_id] += attributes["event_purchases"][offer_id]
+            count_json["event"][offer_id] += attributes["event_purchases"][offer_id]
 
     common_core_attr = common_core["stats"]["attributes"]
 
@@ -39,30 +44,42 @@ async def get_offers_purchases_quantities(manager: profiles.ProfileManager) -> d
             continue
 
         for offer_id in purchases["purchaseList"]:
-            count_json[offer_id] += purchases["purchaseList"][offer_id]
+            count_json[limit_type][offer_id] += purchases["purchaseList"][offer_id]
 
     return count_json
 
 
 def get_offers_purchases_limits(catalog_entries: list) -> dict:
-    count_json = defaultdict(int)
+    limit_keys = {
+        "dailyLimit": "daily",
+        "weeklyLimit": "weekly",
+        "monthlyLimit": "monthly",
+    }
+
+    limits_json = {}
     for entry in catalog_entries:
         offer_id = entry["offerId"]
+        offer_limits = {}
 
         meta_info = entry.get("metaInfo", [])
         for info in meta_info:
             if info["key"].lower() == "eventlimit":
-                count_json[offer_id] += int(info["value"])
+                event_limit = int(info["value"])
+                if event_limit > 0:
+                    offer_limits["event"] = event_limit
 
-        for limit_type in ["dailyLimit", "weeklyLimit", "monthlyLimit"]:
-            if not limit_type in entry:
+        for catalog_key in limit_keys:
+            if not catalog_key in entry:
                 continue
-            if entry[limit_type] <= 0:
+            if entry[catalog_key] <= 0:
                 continue
 
-            count_json[offer_id] += entry[limit_type]
+            offer_limits[limit_keys[catalog_key]] = entry[catalog_key]
 
-    return count_json
+        if offer_limits:
+            limits_json[offer_id] = offer_limits
+
+    return limits_json
 
 
 async def get_purchasable_offers_counts(
@@ -75,8 +92,14 @@ async def get_purchasable_offers_counts(
 
     for entry in catalog_entries:
         offer_id = entry["offerId"]
+        offer_limits = purchases_limits.get(offer_id)
+        if not offer_limits:
+            continue
 
-        left_to_purchase = purchases_limits[offer_id] - purchases_quantities[offer_id]
+        left_to_purchase = min(
+            offer_limits[limit_type] - purchases_quantities[limit_type][offer_id]
+            for limit_type in offer_limits
+        )
         if left_to_purchase > 0:
             count_json[offer_id] = left_to_purchase
 
